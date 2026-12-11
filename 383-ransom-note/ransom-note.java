@@ -9,7 +9,7 @@ class Solution {
             freq[magazine.charAt(i) - 'a']++;
         }
 
-        // Check whether ransomNote can be constructed
+      
         for (int i = 0; i < ransomNote.length(); i++) {
 
             char ch = ransomNote.charAt(i);
