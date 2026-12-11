@@ -1,23 +1,18 @@
 
-import java.util.*;
-
 class Solution {
     public int firstUniqChar(String s) {
 
-        HashMap<Character, Integer> map = new HashMap<>();
+        int[] count = new int[26];
 
-        // Step 1: Count character frequency
+        // Count characters
         for (int i = 0; i < s.length(); i++) {
-            char ch = s.charAt(i);
-
-            map.put(ch, map.getOrDefault(ch, 0) + 1);
+            count[s.charAt(i) - 'a']++;
         }
 
-        // Step 2: Find first unique character
+        // Find first unique character
         for (int i = 0; i < s.length(); i++) {
-            char ch = s.charAt(i);
 
-            if (map.get(ch) == 1) {
+            if (count[s.charAt(i) - 'a'] == 1) {
                 return i;
             }
         }
